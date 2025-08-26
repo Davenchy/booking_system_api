@@ -4,11 +4,14 @@ import {
   ExecutionContext,
   SetMetadata,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiUnauthorizedResponse } from '@nestjs/swagger';
 
 export const ProtectedMetaKey = 'Protected';
 export const Protected = () =>
   applyDecorators(
     SetMetadata(ProtectedMetaKey, true),
+    ApiBearerAuth(),
+    ApiUnauthorizedResponse(),
   );
 
 export const User = createParamDecorator(
