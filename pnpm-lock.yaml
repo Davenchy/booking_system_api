@@ -50,6 +50,9 @@ importers:
       drizzle-orm:
         specifier: ^0.44.4
         version: 0.44.4(@types/pg@8.15.5)(pg@8.16.3)
+      drizzle-seed:
+        specifier: ^0.3.1
+        version: 0.3.1(drizzle-orm@0.44.4(@types/pg@8.15.5)(pg@8.16.3))
       passport:
         specifier: ^0.7.0
         version: 0.7.0
@@ -111,9 +114,6 @@ importers:
       drizzle-kit:
         specifier: ^0.31.4
         version: 0.31.4
-      drizzle-seed:
-        specifier: ^0.3.1
-        version: 0.3.1(drizzle-orm@0.44.4(@types/pg@8.15.5)(pg@8.16.3))
       eslint:
         specifier: ^8.0.0
         version: 8.57.1
