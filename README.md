@@ -9,6 +9,22 @@ freelancers, consultants, salons, clinics, tutors, and more.
 It provides robust functionality for managing appointments, clients, staff, and services,
 with features tailored for scalability and adaptability across various industries.
 
+## Docker
+
+A pre-built image is available on DockerHub: [davenchy/booking-system-api](https://hub.docker.com/r/davenchy/booking-system-api)
+
+Check the `full-setup.yml` file for a full docker compose setup.
+
+```bash
+docker compose -f full-setup.yml up
+```
+
+### Build From Source
+
+```bash
+docker buildx build -t davenchy/booking-system-api:latest .
+```
+
 ## Project setup
 
 - Clone the repo

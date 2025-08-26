@@ -1,0 +1,34 @@
+name: booking_system_backend
+
+services:
+  database:
+    image: postgres:16-alpine
+    container_name: booking_system_database
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: booking_system
+    ports:
+      - 5432:5432
+    volumes:
+      - booking_system_database_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    image: davenchy/booking_system_api:latest
+    container_name: booking_system_api
+    environment:
+      DATABASE_URL: postgresql://postgres:password@database:5432/booking_system
+      JWT_SECRET: JgX7EMJcL4v5YCh0O/f/kAI4tOZIWMI7pRb+OHUG9Tk=
+    ports:
+      - 3000:3000
+    depends_on:
+      - database
+
+volumes:
+  booking_system_database_data:

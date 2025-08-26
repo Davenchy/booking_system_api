@@ -1,4 +1,4 @@
-name: booking_system_backend
+name: booking_system_api
 
 services:
   database:
