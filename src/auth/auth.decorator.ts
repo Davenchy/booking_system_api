@@ -11,7 +11,7 @@ export const Protected = () =>
   applyDecorators(
     SetMetadata(ProtectedMetaKey, true),
     ApiBearerAuth(),
-    ApiUnauthorizedResponse(),
+    ApiUnauthorizedResponse({ description: 'Unauthorized' }),
   );
 
 export const User = createParamDecorator(
